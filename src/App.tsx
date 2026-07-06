@@ -66,11 +66,14 @@ export default function App() {
   }, [preferences.organizationName]);
 
   // Fetch decisions history from backend MySQL
-  const fetchHistory = async () => {
+  const fetchHistory = async (setActiveIfNull = false) => {
     try {
       const res = await fetch('/api/decisions');
       const data = await res.json();
       setHistoryList(data);
+      if (setActiveIfNull && data.length > 0) {
+        setActiveDecision(data[0]);
+      }
     } catch (err) {
       console.error('Failed to fetch decisions history: ', err);
     }
@@ -85,7 +88,7 @@ export default function App() {
       })
       .catch((err) => console.error('Health check lookup failed: ', err));
 
-    fetchHistory();
+    fetchHistory(true);
   }, []);
 
   // 3. Authenticate handler
