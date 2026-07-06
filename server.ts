@@ -105,6 +105,18 @@ const PORT = 3000;
 
 app.use(express.json({ limit: "10mb" }));
 
+// Initialize DB pool on first request if not already initialized (crucial for serverless environments)
+app.use(async (req, res, next) => {
+  if (!dbPool && !req.path.startsWith("/assets") && !req.path.startsWith("/static")) {
+    try {
+      await initDatabase();
+    } catch (err) {
+      console.error("Delayed DB pool initialization failed:", err);
+    }
+  }
+  next();
+});
+
 // 1. Health check API
 app.get("/api/health", async (req, res) => {
   let dbStatus = "disconnected";
@@ -526,4 +538,8 @@ async function startServer() {
   });
 }
 
-startServer();
+if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
+  startServer();
+}
+
+export default app;
