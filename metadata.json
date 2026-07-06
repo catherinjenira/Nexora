@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA AI Decision Intelligence",
+  "description": "Futuristic, enterprise-grade AI Decision Intelligence Platform featuring multi-agent debate, future simulation, butterfly effect analysis, and ethical explainability dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
